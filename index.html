@@ -44,7 +44,7 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ---------- 상단 내비 ---------- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav .container{display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:-.02em;cursor:pointer}
 .logo-mark{width:32px;height:32px;border-radius:var(--r-xs);background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:1rem;font-weight:900}
@@ -58,32 +58,23 @@ button{font-family:inherit}
 .hero{padding:72px 0 64px}
 .hero .container{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
 @media (max-width:860px){.hero .container{grid-template-columns:1fr}.hero{padding:44px 0 40px}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
 .hero h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.18;letter-spacing:-.035em;margin:18px 0 16px;font-weight:900}
-.hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{font-size:1.1rem;color:var(--ink2);margin:0 0 28px;max-width:30em}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);
   border-radius:var(--r-md);padding:12px 20px;cursor:pointer;font-size:.98rem;font-weight:600;transition:transform .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease)}
-.btn:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.btn:hover{border-color:var(--accent)}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.primary:hover{background:var(--accent2);border-color:var(--accent2)}
 .btn.lg{padding:15px 26px;font-size:1.05rem;border-radius:var(--r-md)}
-.stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
-.stats b{display:block;font-size:1.6rem;font-weight:900;letter-spacing:-.02em}
-.stats span{color:var(--muted);font-size:.88rem}
 
 .preview{position:relative;min-height:300px}
 .pv-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-lg);padding:26px 26px 22px}
 .pv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:.85rem;color:var(--muted)}
 .pv-q{font-size:2.1rem;font-weight:500;text-align:center;padding:18px 0 22px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;transition:opacity .2s var(--ease)}
 .pv-in{border:1px dashed var(--line);border-radius:var(--r-md);padding:12px;text-align:center;color:var(--muted);font-size:1rem}
-.pv-float{position:absolute;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r-md);padding:10px 14px;font-weight:700;font-size:.95rem}
-.pv-float.a{top:-18px;right:-10px;color:var(--ok)}
-.pv-float.b{bottom:-16px;left:-14px;color:var(--accent)}
-@media (max-width:860px){.pv-float{display:none}}
-
+@media (max-width:860px){
 /* ---------- 섹션 ---------- */
 section.block{padding:64px 0;border-top:1px solid var(--line)}
 section.block.alt{background:color-mix(in srgb,var(--bg2) 72%,transparent)}
@@ -91,17 +82,17 @@ section.block.alt{background:color-mix(in srgb,var(--bg2) 72%,transparent)}
 #bgMath{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
 .sec-head{margin-bottom:32px}
-.sec-head .kicker{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.04em}
 .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin:6px 0 8px;letter-spacing:-.03em;font-weight:900;line-height:1.25}
 .sec-head p{color:var(--muted);margin:0}
 
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.step{padding:22px 0;border-top:1px solid var(--line)}
+.sec-head+.step{border-top:0;padding-top:0}
 .step-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;margin-bottom:16px}
 .step-no{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:.8rem;font-weight:900}
 .group-label{font-size:.82rem;color:var(--muted);font-weight:700;margin:4px 0 10px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
 .cat{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-md);padding:14px;cursor:pointer;transition:border-color .2s var(--ease),transform .2s var(--ease)}
-.cat:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.cat:hover{border-color:var(--accent)}
 .cat .ic{width:40px;height:40px;border-radius:var(--r-sm);background:var(--bg2);display:grid;place-items:center;font-weight:900;font-size:1.05rem;margin-bottom:10px;font-family:"Noto Serif",serif}
 .cat b{display:block;font-size:1rem}
 .cat small{color:var(--muted);font-size:.8rem;line-height:1.4;display:block;margin-top:2px}
@@ -111,7 +102,7 @@ main{position:relative;z-index:1}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.levels{grid-template-columns:1fr}}
 .lv{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r-md);padding:16px 16px 14px;cursor:pointer;transition:border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
-.lv:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.lv:hover{border-color:var(--accent)}
 .lv.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
 .lv-badge{display:inline-block;font-weight:900;font-size:.85rem;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:10px}
 .lv-badge.l0{background:var(--lv1)}.lv-badge.l1{background:var(--lv2)}.lv-badge.l2{background:var(--lv3)}
@@ -125,7 +116,7 @@ main{position:relative;z-index:1}
 .seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
 .seg button{transition:background .2s var(--ease),color .2s var(--ease)}
 
-.summary{position:sticky;bottom:16px;z-index:10;margin-top:20px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-lg);padding:12px 12px 12px 22px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg)}
+.summary{position:sticky;bottom:16px;z-index:10;margin-top:20px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-lg);padding:12px 12px 12px 22px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-lg)}
 .summary .s-txt{flex:1;min-width:0}
 .summary small{color:var(--muted);font-size:.8rem;display:block}
 .summary b{font-size:1.05rem}
@@ -210,7 +201,7 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
 @media (max-width:520px){.choices{grid-template-columns:1fr}}
 .choice{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 18px;
   cursor:pointer;color:var(--ink);font-size:1.35rem;min-height:74px;transition:border-color .2s var(--ease),transform .2s var(--ease),background .2s var(--ease)}
-.choice:hover:not(:disabled){border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.choice:hover:not(:disabled){border-color:var(--accent)}
 .choice:disabled{cursor:default}
 .choice .cn{width:28px;height:28px;border-radius:var(--r-xs);background:var(--bg2);display:grid;place-items:center;font-size:.85rem;font-weight:700;flex-shrink:0;color:var(--ink2)}
 .choice .cv{flex:1;text-align:center;line-height:1.9;font-variant-numeric:tabular-nums}
@@ -233,6 +224,32 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
 .rv-q .fig{width:min(100%,250px);margin:0}
 .rv-q .fig-cap{font-size:.8rem}
 .pv-q .fig{width:min(100%,260px)}
+/* 그래프 ↔ 식 */
+.gr{display:block;width:min(100%,280px);height:auto;margin:0 auto;background:var(--card);border-radius:var(--r-sm)}
+.gr .g{stroke:var(--line);stroke-width:1}
+.gr .ax{stroke:var(--ink2);stroke-width:1.4}
+.gr .cv{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gr text{fill:var(--muted);font-size:10px;font-family:"Noto Sans KR",sans-serif;text-anchor:middle;dominant-baseline:middle}
+.gr text.lb{fill:var(--ink2);font-family:"Noto Serif",serif;font-style:italic;font-size:13px}
+.gr.sm{width:min(100%,170px)}
+.eqbig{font-size:clamp(1.6rem,5.5vw,2.3rem);padding:20px 0}
+.eqbig i{font-family:"Noto Serif","Times New Roman",serif}
+.choice .cv .gr{margin:2px auto}
+.fb .gr{display:inline-block;width:110px;vertical-align:middle}
+.rv-opt .gr{width:96px}
+.rv-q .gr{width:min(100%,200px);margin:0}
+.pv-q .gr{width:min(100%,200px)}
+.pv-q .eqbig{padding:0}
+.cat:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+/* 명제 */
+.prop{display:inline-flex;flex-direction:column;gap:6px;font-size:clamp(1.15rem,4vw,1.5rem);line-height:1.6;padding:16px 22px;
+  border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg2);text-align:left;max-width:100%}
+.prop i,.choice .pt i,.rv-opt .pt i{font-family:"Noto Serif","Times New Roman",serif}
+.choice .cv .pt{display:block;font-size:1rem;line-height:1.6;text-align:left}
+.rv-q .prop{font-size:1rem;padding:10px 14px}
+.rv-opt .pt{font-size:.85rem}
+.pv-q .prop{font-size:1rem}
+.mode-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:.85rem}
 .pv-q{flex-direction:column}
 
 /* 풀이 기록 */
@@ -278,17 +295,11 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
   <section class="hero">
     <div class="container">
       <div>
-        <span class="eyebrow">● 무한 생성 암산 문제</span>
-        <h1>머리로 푸는 계산,<br><em>단계별로</em> 빨라지게.</h1>
-        <p class="lead">정수부터 분수, 소수, 루트, 허수, 절댓값, 다항식과 방정식, 도형의 넓이까지. 난이도마다 <b>새로운 개념이 하나씩</b> 더해지도록 짜인 문제로 연습하세요.</p>
+        <h1>개념이 하나씩 늘어나는<br>단계별 암산 연습</h1>
+        <p class="lead">정수·분수·소수·루트·허수·절댓값, 1차 다항식과 방정식, 도형의 넓이, 그래프, 명제까지 11개 항목. 하·중·상은 숫자 크기가 아니라 새로 들어가는 요소로 나뉩니다. 방정식이라면 하는 한 변이 0인 식, 중은 양변에 x가 있는 식, 상은 괄호가 있는 식이에요.</p>
         <div class="hero-btns">
           <a class="btn primary lg" href="#practice">연습 시작하기 →</a>
           <a class="btn lg" href="#levels-sec">난이도 기준 보기</a>
-        </div>
-        <div class="stats">
-          <div><b>9</b><span>연습 영역</span></div>
-          <div><b>27</b><span>난이도 단계</span></div>
-          <div><b>∞</b><span>매번 새 문제</span></div>
         </div>
       </div>
       <div class="preview" aria-hidden="true">
@@ -297,8 +308,6 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
           <div class="pv-q" id="pvQ"></div>
           <div class="pv-in">답을 입력하세요</div>
         </div>
-        <div class="pv-float a">✓ 정답!</div>
-        <div class="pv-float b">평균 4.2초</div>
       </div>
     </div>
   </section>
@@ -306,7 +315,6 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
   <section class="block alt" id="practice">
     <div class="container">
       <div class="sec-head">
-        <div class="kicker">PRACTICE</div>
         <h2>무엇을 연습할까요?</h2>
         <p>항목과 난이도, 문제 수를 고르면 바로 시작합니다.</p>
       </div>
@@ -318,7 +326,11 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
         <div class="group-label">식</div>
         <div class="cats" id="cats-expr"></div>
         <div class="group-label">도형</div>
-        <div class="cats" id="cats-geo" style="margin-bottom:0"></div>
+        <div class="cats" id="cats-geo"></div>
+        <div class="group-label">그래프</div>
+        <div class="cats" id="cats-graph"></div>
+        <div class="group-label">명제</div>
+        <div class="cats" id="cats-logic" style="margin-bottom:0"></div>
       </div>
 
       <div class="step">
@@ -350,7 +362,6 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
   <section class="block alt" id="guide">
     <div class="container">
       <div class="sec-head">
-        <div class="kicker">HOW TO</div>
         <h2>답은 이렇게 입력하세요</h2>
         <p>화면 아래 기호 버튼을 눌러도 되고, 키보드로 직접 입력해도 됩니다.</p>
       </div>
@@ -377,7 +388,7 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
       <span class="tag" id="qTag"></span>
       <span class="sp"></span>
       <span class="pill" id="qStat"></span>
-      <span class="pill">⏱ <span id="qTime">0:00</span></span>
+      <span class="pill">시간 <span id="qTime">0:00</span></span>
       <button class="btn" id="quitBtn" style="padding:7px 14px;font-size:.88rem">그만하기</button>
     </div>
     <div class="progress"><div id="qProg"></div></div>
@@ -562,6 +573,75 @@ const TRIP=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[9,12,15],[12,9,15]]; //
 // 넓이 문제: miss = 흔한 실수로 나오는 값(÷2 빠뜨림, 빗변을 높이로 씀 등)을 객관식 오답으로 우선 사용
 const mkArea=(q,a,miss=[])=>({q,ans:`${a} cm²`,text:String(a),check:s=>qeq(parseQ(s.replace(/(cm)?²$|cm(\^?2)?$/,'')),Q(a)),altsOrdered:true,
   alts:()=>[...shuffle(miss.filter(v=>v>0&&v!==a&&Number.isInteger(v))),...shuffle([a+2,a-2,a+4,a*2,a+10,a-5])].filter(v=>v>0&&v!==a).map(v=>O(`${v} cm²`,String(v)))});
+
+/* ---------- 그래프 ↔ 식 ---------- */
+// 함수 하나 = {k: 비교용 키(전개한 계수), f: 계산식, h: 식 HTML}
+const aH=a=>a===.5?frRaw(1,2):a===-.5?M+frRaw(1,2):coefH(a);           // 이차항 계수 표시 (±½ 포함)
+const quadKey=(A,B,C)=>`q:${A},${B},${C}`;
+const polyH=(A,B,C)=>{let s=aH(A)+X+'²';                                // y = Ax² + Bx + C (계수가 정수일 때)
+  if(B)s+=(B<0?' − ':' + ')+(Math.abs(B)===1?'':Math.abs(B))+X;if(C)s+=(C<0?' − ':' + ')+Math.abs(C);return s};
+const Y='<i>y</i> = ';
+const fnLin=(a,b)=>({k:`l:${a},${b}`,f:x=>a*x+b,h:Y+linH(a,b)});
+const fnVtx=(a,p,q)=>({k:quadKey(a,-2*a*p,a*p*p+q),f:x=>a*(x-p)**2+q,
+  h:Y+aH(a)+(p===0?X+'²':`(${linH(1,-p)})²`)+(q?(q<0?' − ':' + ')+Math.abs(q):'')});
+const fnFac=(s,m,n,form)=>{const A=s,B=-s*(m+n),C=s*m*n,fh=v=>v===0?X:`(${linH(1,-v)})`;
+  return{k:quadKey(A,B,C),f:x=>s*(x-m)*(x-n),
+    h:Y+(form==='fac'?(s<0?M:'')+(m===0?X+fh(n):n===0?X+fh(m):fh(m)+fh(n)):polyH(A,B,C))}};
+// 좌표평면 위에 그래프 그리기 (x, y 모두 −6 ~ 6, 눈금 숫자는 짝수마다)
+const GRR=6;
+function plot(fn,small){
+  const S=240,u=S/(2*GRR),o=S/2;let g='';
+  for(let i=-GRR;i<=GRR;i++){const v=o+i*u;g+=LN(v,0,v,S,'g')+LN(0,v,S,v,'g')}
+  g+=LN(0,o,S,o,'ax')+LN(o,0,o,S,'ax');
+  for(let i=-GRR+2;i<GRR;i+=2)if(i){g+=`<text x="${o+i*u}" y="${o+12}">${num(i)}</text><text x="${o-5}" y="${o-i*u+1}" text-anchor="end">${num(i)}</text>`}
+  g+=`<text x="${S-6}" y="${o-8}" class="lb">x</text><text x="${o+9}" y="${10}" class="lb">y</text><text x="${o-5}" y="${o+12}" text-anchor="end">O</text>`;
+  let d='',pen=false;
+  for(let x=-GRR-.5;x<=GRR+.5;x+=.05){const px=o+x*u,py=o-fn.f(x)*u;
+    if(py<-40||py>S+40){pen=false;continue}d+=(pen?'L':'M')+px.toFixed(1)+' '+py.toFixed(1);pen=true}
+  return `<svg class="gr${small?' sm':''}" viewBox="0 0 ${S} ${S}" xmlns="http://www.w3.org/2000/svg">${g}<path class="cv" d="${d}"/></svg>`;
+}
+// 문제 방향을 무작위로: 그래프 보고 식 고르기 / 식 보고 그래프 고르기 (항상 4지선다)
+function mkGraph(ans,wrongs){
+  const toG=rnd(0,1)===1,show=f=>toG?plot(f,true):f.h;
+  return{q:toG?`<div class="eqbig">${ans.h}</div>`:plot(ans),ask:toG?'이 식의 그래프를 고르세요':'이 그래프의 식을 고르세요',
+    ans:show(ans),text:ans.k,check:()=>false,altsOrdered:true,alts:()=>shuffle(wrongs).map(w=>O(show(w),w.k))};
+}
+
+/* ---------- 명제 ---------- */
+// 조건 = {t: 조건 HTML, n: 부정 HTML, f: 실수 x에서 참인지}. 참·거짓은 −12 ~ 12를 ¼ 간격으로 모두 대입해 판정
+const XS=[...Array(97)].map((_,i)=>(i-48)/4);
+const CND=(t,n,f)=>({t,n,f});
+function cond(a){
+  const b=a+pick([-2,-1,0,0,1,2]),c=Math.max(1,b);
+  switch(rnd(0,9)){
+    case 0:return CND(`${X} = ${num(b)}`,`${X} ≠ ${num(b)}`,x=>x===b);
+    case 1:return CND(`${X} > ${num(b)}`,`${X} ≤ ${num(b)}`,x=>x>b);
+    case 2:return CND(`${X} ≥ ${num(b)}`,`${X} < ${num(b)}`,x=>x>=b);
+    case 3:return CND(`${X} < ${num(b)}`,`${X} ≥ ${num(b)}`,x=>x<b);
+    case 4:return CND(`${X} ≤ ${num(b)}`,`${X} > ${num(b)}`,x=>x<=b);
+    case 5:return CND(`${X}² = ${c*c}`,`${X}² ≠ ${c*c}`,x=>x*x===c*c);
+    case 6:return CND(`${X}² &lt; ${c*c}`,`${X}² ≥ ${c*c}`,x=>x*x<c*c);
+    case 7:return CND(`|${X}| ≤ ${c}`,`|${X}| > ${c}`,x=>Math.abs(x)<=c);
+    case 8:{const d=pick([-c,c+1,c-1].filter(v=>v&&v!==c)),e=`(${linH(1,-c)})(${linH(1,-d)})`;
+      return CND(`${e} = 0`,`${e} ≠ 0`,x=>x===c||x===d);}
+    default:{const lo=b-rnd(1,3);return CND(`${num(lo)} &lt; ${X} &lt; ${num(b)}`,`${X} ≤ ${num(lo)} 또는 ${X} ≥ ${num(b)}`,x=>x>lo&&x<b);}
+  }
+}
+// 서로 같은 조건(필요충분)인 짝 — 무작위로는 잘 안 나와서 따로 준비
+function eqPair(){const c=rnd(1,5);return pick([
+  [CND(`${X}² = ${c*c}`,`${X}² ≠ ${c*c}`,x=>x*x===c*c),CND(`(${linH(1,-c)})(${linH(1,c)}) = 0`,`(${linH(1,-c)})(${linH(1,c)}) ≠ 0`,x=>x===c||x===-c)],
+  [CND(`${X}² &lt; ${c*c}`,`${X}² ≥ ${c*c}`,x=>x*x<c*c),CND(`${M}${c} &lt; ${X} &lt; ${c}`,`${X} ≤ ${M}${c} 또는 ${X} ≥ ${c}`,x=>x>-c&&x<c)],
+  [CND(`|${X}| ≤ ${c}`,`|${X}| > ${c}`,x=>Math.abs(x)<=c),CND(`${M}${c} ≤ ${X} ≤ ${c}`,`${X} &lt; ${M}${c} 또는 ${X} > ${c}`,x=>x>=-c&&x<=c)],
+  [CND(`${X} ≥ ${c}`,`${X} &lt; ${c}`,x=>x>=c),CND(`${X} − ${c} ≥ 0`,`${X} − ${c} &lt; 0`,x=>x-c>=0)]])}
+const imp=(p,q)=>XS.every(x=>!p.f(x)||q.f(x));                 // p ⇒ q 가 참인가
+function pairBy(test){                                          // 조건 짝을 test를 만족할 때까지 뽑기
+  for(let i=0;i<400;i++){const a=rnd(1,4),p=cond(a),q=cond(a);if(p.t!==q.t&&test(p,q))return[p,q]}
+  return eqPair();
+}
+const stmt=(p,q)=>`${p}이면 ${q}이다.`;
+const box=h=>`<div class="prop">${h}</div>`;
+const mkLogic=(q,ask,ans,wrongs)=>({q,ask,ans:`<span class="pt">${ans.h}</span>`,text:ans.k,check:()=>false,altsOrdered:true,
+  alts:()=>wrongs.map(w=>O(`<span class="pt">${w.h}</span>`,w.k))});
 
 /* ---------- 항목 · 난이도 정의 ---------- */
 const CATS={
@@ -766,6 +846,42 @@ const CATS={
         +`<g class="sm">${DIM([X(ix),Y(iy+h)],[X(ix+w),Y(iy+h)],cm(w),c,8)+DIM([X(ix+w),Y(iy)],[X(ix+w),Y(iy+h)],cm(h),c,8)}</g>`,'색칠한 부분 (액자 모양)'),
         W*H-w*h,[W*H,w*h,W*H+w*h]);}},
   ]},
+  graph:{name:'그래프 ↔ 식',group:'graph',choiceOnly:true,ask:'알맞은 것을 고르세요',keys:[],hint:'',levels:[
+    {crit:'일차함수 y = ax + b — 기울기(정수)와 y절편 읽기',ex:'y = 2x − 1,  y = −x + 3',gen(){
+      const a=nz(-3,3),b=rnd(-4,4);
+      const w=[fnLin(-a,b),fnLin(a,-b),fnLin(a+(a>0?1:-1),b),fnLin(a,b+2),fnLin(-a,-b),fnLin(a,b-3)].filter(f=>!/^l:0,/.test(f.k));
+      return mkGraph(fnLin(a,b),w);}},
+    {crit:'이차함수 y = a(x − p)² + q — 꼭짓점 위치와 위·아래 볼록 읽기',ex:'y = (x − 2)² − 3,  y = −½(x + 1)² + 4',gen(){
+      const a=pick([1,-1,2,-2,.5,-.5]),p=rnd(-3,3),q=rnd(-4,4);
+      const w=[fnVtx(-a,p,q),fnVtx(a,p+1,q),fnVtx(a,p,q-2),Math.abs(a)===2?fnVtx(a/4,p,q):fnVtx(a*2,p,q)];
+      if(p)w.push(fnVtx(a,-p,q));if(q)w.push(fnVtx(a,p,-q));if(p!==q)w.push(fnVtx(a,q,p));
+      return mkGraph(fnVtx(a,p,q),w);}},
+    {crit:'일반형 · 인수분해형 이차함수 — x절편(근)과 y절편으로 판단',ex:'y = x² − 2x − 3,  y = −(x − 1)(x + 3)',gen(){
+      let m,n;do{m=rnd(-4,4);n=rnd(-4,4)}while(m>=n||n-m>5);
+      const s=pick([1,-1]),form=pick(['fac','gen']),F=(s2,a,b)=>fnFac(s2,a,b,form);
+      const w=[F(s,-m,-n),F(-s,m,n),F(s,m,n+1),F(s,m-1,n),F(-s,-m,-n)];if(m)w.push(F(s,-m,n));if(n)w.push(F(s,m,-n));
+      return mkGraph(F(s,m,n),w);}},
+  ]},
+  logic:{name:'명제',group:'logic',choiceOnly:true,ask:'알맞은 것을 고르세요',keys:[],hint:'',levels:[
+    {crit:'명제 "p이면 q이다"의 참·거짓 — 조건을 만족하는 x를 따져 보기',ex:'x = 3이면 x² = 9이다. (참)',gen(){
+      const want=rnd(0,1)===1,[p,q]=pairBy((p,q)=>imp(p,q)===want);
+      const T={h:'참',k:'T'},F={h:'거짓',k:'F'},ok=imp(p,q);
+      return mkLogic(box(stmt(p.t,q.t)),'이 명제는 참일까요, 거짓일까요?',ok?T:F,[ok?F:T]);}},
+    {crit:'역 · 이 · 대우 만들기 — 순서 바꾸기와 조건의 부정 (= ↔ ≠, ≤ ↔ >, 그리고 ↔ 또는)',ex:'x > 2이면 x² > 4이다. → 대우: x² ≤ 4이면 x ≤ 2이다.',gen(){
+      const [p,q]=pairBy(()=>true);
+      const all={orig:stmt(p.t,q.t),conv:stmt(q.t,p.t),inv:stmt(p.n,q.n),contra:stmt(q.n,p.n)};
+      const kind=pick(['conv','inv','contra']),name={conv:'역',inv:'이',contra:'대우'}[kind];
+      return mkLogic(box(stmt(p.t,q.t)),`이 명제의 ${name}는?`,{h:all[kind],k:kind},
+        Object.keys(all).filter(k=>k!==kind).map(k=>({h:all[k],k})));}},
+    {crit:'필요조건 · 충분조건 · 필요충분조건 — p ⇒ q 와 q ⇒ p 를 둘 다 판정',ex:'p: x = 2,  q: x² = 4 → 충분조건',gen(){
+      const NAMES={S:'충분조건',N:'필요조건',B:'필요충분조건',X:'필요조건도 충분조건도 아니다'};
+      const want=pick(['S','N','B','X']),cls=(p,q)=>{const a=imp(p,q),b=imp(q,p);return a&&b?'B':a?'S':b?'N':'X'};
+      let [p,q]=want==='B'?eqPair():pairBy((p,q)=>cls(p,q)===want);
+      if(want==='B'&&rnd(0,1))[p,q]=[q,p];
+      const k=cls(p,q);
+      return mkLogic(box(`<span><i>p</i> : ${p.t}</span><span><i>q</i> : ${q.t}</span>`),'p는 q이기 위한 무슨 조건일까요?',{h:NAMES[k],k},
+        Object.keys(NAMES).filter(x=>x!==k).map(x=>({h:NAMES[x],k:x})));}},
+  ]},
 };
 function makeSet(cat,lv,count){
   const out=[],seen=new Set();let tries=0;
@@ -783,18 +899,22 @@ const META={
   int:{ic:'±',d:'음수·혼합 계산'},frac:{ic:'½',d:'통분·역수'},dec:{ic:'.5',d:'소수점 이동'},
   root:{ic:'√',d:'근호 간단히·유리화'},cpx:{ic:'<i>i</i>',d:'i² = −1'},
   poly:{ic:'<i>x</i>',d:'동류항·분배법칙'},eq:{ic:'=',d:'이항해서 x 구하기'},
-  abs:{ic:'|a|',d:'부호 떼기·중첩'},area:{ic:'▱',d:'그림 보고 넓이 구하기'}
+  abs:{ic:'|a|',d:'부호 떼기·중첩'},area:{ic:'▱',d:'그림 보고 넓이 구하기'},
+  graph:{ic:'∿',d:'그래프 보고 식 · 식 보고 그래프'},
+  logic:{ic:'⇒',d:'참·거짓, 역·이·대우, 필요·충분'}
 };
 const sel={cat:'int',lv:0,count:10,mode:'input'};
 const MODES={input:['✎','주관식','답을 직접 입력해서 풀기','주관식'],choice:['④','객관식 4지선다','보기 4개 중 정답 고르기','객관식'],
   mix:['⇄','섞어서','주관식·객관식이 무작위로 섞여 나옴','혼합']};
-const tagTxt=()=>`${CATS[sel.cat].name} · ${LV[sel.lv]} · ${MODES[sel.mode][3]}`;
+// 그래프 항목처럼 객관식만 가능한 항목은 풀이 방식을 객관식으로 고정
+const effMode=()=>CATS[sel.cat].choiceOnly?'choice':sel.mode;
+const tagTxt=()=>`${CATS[sel.cat].name} · ${LV[sel.lv]} · ${MODES[effMode()][3]}`;
 const curMode=()=>S.modes[S.i];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let S=null;
 
 function renderHome(){
-  for(const [g,el] of [['arith','cats-arith'],['expr','cats-expr'],['geo','cats-geo']]){
+  for(const [g,el] of [['arith','cats-arith'],['expr','cats-expr'],['geo','cats-geo'],['graph','cats-graph'],['logic','cats-logic']]){
     $(el).innerHTML=Object.entries(CATS).filter(([,c])=>c.group===g)
       .map(([k,c])=>`<button class="cat${sel.cat===k?' on':''}" data-cat="${k}"><div class="ic">${META[k].ic}</div><b>${c.name}</b><small>${META[k].d}</small></button>`).join('');
   }
@@ -802,13 +922,15 @@ function renderHome(){
   $('levels').innerHTML=CATS[sel.cat].levels.map((l,i)=>
     `<button class="lv${sel.lv===i?' on':''}" data-lv="${i}"><span class="check">✓</span><span class="lv-badge l${i}">${LV[i]}</span><div class="crit">${l.crit}</div><div class="ex">예) ${l.ex}</div></button>`).join('');
   $('counts').innerHTML=[10,20,30,50].map(n=>`<button class="${sel.count===n?'on':''}" data-n="${n}">${n}문제</button>`).join('');
-  $('modes').innerHTML=Object.entries(MODES).map(([k,[ic,n,d]])=>`<button class="cat${sel.mode===k?' on':''}" data-mode="${k}"><div class="ic">${ic}</div><b>${n}</b><small>${d}</small></button>`).join('');
+  const only=CATS[sel.cat].choiceOnly;
+  $('modes').innerHTML=Object.entries(MODES).map(([k,[ic,n,d]])=>`<button class="cat${effMode()===k?' on':''}" data-mode="${k}"${only&&k!=='choice'?' disabled':''}><div class="ic">${ic}</div><b>${n}</b><small>${d}</small></button>`).join('')
+    +(only?`<p class="mode-note">${CATS[sel.cat].name} 항목은 보기 중에서 골라야 하는 문제라 객관식으로만 나와요.</p>`:'');
   $('sumTxt').textContent=`${tagTxt()} · ${sel.count}문제`;
 }
 function renderTable(){
   const colors=['var(--lv1)','var(--lv2)','var(--lv3)'];
   $('levels-sec').querySelector('.container').innerHTML=`
-    <div class="sec-head"><div class="kicker">LEVELS</div><h2>난이도는 '무엇이 추가되느냐'로 나눕니다</h2>
+    <div class="sec-head"><h2>난이도는 '무엇이 추가되느냐'로 나눕니다</h2>
     <p>하 → 중 → 상으로 갈수록 새로운 개념이 하나씩 더해집니다. 행을 누르면 그 항목으로 바로 설정돼요.</p></div>
     <div class="table-wrap"><table><thead><tr><th>항목</th>${LV.map((l,i)=>`<th><span class="dot" style="background:${colors[i]}"></span>${l}</th>`).join('')}</tr></thead><tbody>
     ${Object.entries(CATS).map(([k,c])=>`<tr><td class="name">${c.name}</td>${c.levels.map((l,i)=>`<td><a href="#practice" data-cat="${k}" data-lv="${i}">${l.crit}<span class="ex">${l.ex}</span></a></td>`).join('')}</tr>`).join('')}
@@ -843,7 +965,7 @@ function startQuiz(list){
   const c=CATS[sel.cat];
   if(S)clearInterval(S.timer);
   S={list,i:0,ok:0,log:[],t0:Date.now(),phase:'answer',timer:null,
-     modes:list.map(()=>sel.mode==='mix'?(rnd(0,1)?'choice':'input'):sel.mode)};
+     modes:list.map(()=>effMode()==='mix'?(rnd(0,1)?'choice':'input'):effMode())};
   $('qTag').textContent=tagTxt();
   $('qAsk').textContent=c.ask;
   $('qHint').textContent=c.hint;
@@ -864,7 +986,7 @@ function renderQ(){
   const isC=curMode()==='choice';
   $('qChoiceArea').classList.toggle('hidden',!isC);
   $('qInputArea').classList.toggle('hidden',isC);
-  $('qAsk').textContent=isC?'알맞은 답을 고르세요':CATS[sel.cat].ask;
+  $('qAsk').textContent=p.ask||(isC?'알맞은 답을 고르세요':CATS[sel.cat].ask);
   if(isC){
     $('qChoices').innerHTML=makeChoices(p).map((o,j)=>`<button class="choice" data-c="${j}"><span class="cn">${j+1}</span><span class="cv">${o.h}</span></button>`).join('');
     document.activeElement?.blur();
@@ -907,7 +1029,7 @@ function finish(){
   const n=Math.max(S.log.length,1),ms=Date.now()-S.t0,rate=Math.round(S.ok/n*100);
   $('rTag').textContent=tagTxt();
   $('rScore').textContent=`${S.ok} / ${n}`;
-  $('rMsg').textContent=rate===100?'완벽해요! 다음 난이도에 도전해 보세요 🎉':rate>=80?'아주 좋아요! 틀린 문제만 한 번 더 볼까요?':rate>=50?'괜찮아요. 틀린 유형을 다시 연습해 보세요.':'천천히, 한 단계 쉬운 난이도부터 다져 보세요.';
+  $('rMsg').textContent=rate===100?'완벽해요! 다음 난이도에 도전해 보세요.':rate>=80?'아주 좋아요! 틀린 문제만 한 번 더 볼까요?':rate>=50?'괜찮아요. 틀린 유형을 다시 연습해 보세요.':'천천히, 한 단계 쉬운 난이도부터 다져 보세요.';
   $('rRate').textContent=rate+'%';
   $('rTime').textContent=fmtT(ms);
   $('rAvg').textContent=(ms/1000/n).toFixed(1)+'초';
