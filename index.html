@@ -296,7 +296,7 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
     <div class="container">
       <div>
         <h1>개념이 하나씩 늘어나는<br>단계별 암산 연습</h1>
-        <p class="lead">정수·분수·소수·루트·허수·절댓값, 1차 다항식과 방정식, 도형의 넓이, 그래프, 명제까지 11개 항목. 하·중·상은 숫자 크기가 아니라 새로 들어가는 요소로 나뉩니다. 방정식이라면 하는 한 변이 0인 식, 중은 양변에 x가 있는 식, 상은 괄호가 있는 식이에요.</p>
+        <p class="lead">정수·분수·소수·루트·허수·절댓값, 1차 다항식과 방정식, 도형의 넓이, 그래프, 명제, 산술·기하 평균과 코시–슈바르츠 부등식까지 13개 항목. 하·중·상은 숫자 크기가 아니라 새로 들어가는 요소로 나뉩니다. 방정식이라면 하는 한 변이 0인 식, 중은 양변에 x가 있는 식, 상은 괄호가 있는 식이에요.</p>
         <div class="hero-btns">
           <a class="btn primary lg" href="#practice">연습 시작하기 →</a>
           <a class="btn lg" href="#levels-sec">난이도 기준 보기</a>
@@ -330,7 +330,9 @@ footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:
         <div class="group-label">그래프</div>
         <div class="cats" id="cats-graph"></div>
         <div class="group-label">명제</div>
-        <div class="cats" id="cats-logic" style="margin-bottom:0"></div>
+        <div class="cats" id="cats-logic"></div>
+        <div class="group-label">부등식</div>
+        <div class="cats" id="cats-ineq" style="margin-bottom:0"></div>
       </div>
 
       <div class="step">
@@ -643,6 +645,16 @@ const box=h=>`<div class="prop">${h}</div>`;
 const mkLogic=(q,ask,ans,wrongs)=>({q,ask,ans:`<span class="pt">${ans.h}</span>`,text:ans.k,check:()=>false,altsOrdered:true,
   alts:()=>wrongs.map(w=>O(`<span class="pt">${w.h}</span>`,w.k))});
 
+/* ---------- 부등식 (산술·기하 평균, 코시–슈바르츠) ---------- */
+const V=c=>`<i>${c}</i>`,YV=V('y'),ZV=V('z');
+// 여러 변수 일차식: [[계수, 변수HTML], ...] → "3x − 4y + z"
+const linN=ts=>ts.filter(([c])=>c).map(([c,v],i)=>{const a=Math.abs(c),b=(a===1?'':a)+v;return i===0?(c<0?M:'')+b:(c<0?' − ':' + ')+b}).join('');
+const POS=(...vs)=>vs.map(v=>`${v} > 0`).join(', ');
+// 최댓·최솟값 문제: miss = 자주 하는 실수로 나오는 값(객관식 오답에 먼저 사용)
+const mkQm=(q,a,ask,miss=[])=>{const b=mkQ(q,a),gen=b.alts;
+  return{...b,ask,altsOrdered:true,alts:()=>[...shuffle(miss.map(v=>O(fracH(v),fracT(v)))),...shuffle(gen())]}};
+const optQ=(cond,target,kind)=>box(`<span>${cond}일 때,</span><span>${target}의 ${kind}</span>`);
+
 /* ---------- 항목 · 난이도 정의 ---------- */
 const CATS={
   int:{name:'정수',group:'arith',ask:'계산하세요',keys:['−'],hint:'정수로 입력',levels:[
@@ -882,6 +894,49 @@ const CATS={
       return mkLogic(box(`<span><i>p</i> : ${p.t}</span><span><i>q</i> : ${q.t}</span>`),'p는 q이기 위한 무슨 조건일까요?',{h:NAMES[k],k},
         Object.keys(NAMES).filter(x=>x!==k).map(x=>({h:NAMES[x],k:x})));}},
   ]},
+  amgm:{name:'산술·기하 평균',group:'ineq',ask:'값을 구하세요',keys:['/','−'],hint:'정수 또는 분수로 입력 (예: 9/2)',levels:[
+    {crit:'정의대로 계산 — 산술평균 (a + b)/2, 기하평균 √ab, 그리고 둘의 차',ex:'4와 9 → 산술평균 13/2, 기하평균 6',gen(){
+      let m,n;do{m=rnd(1,5);n=rnd(1,5)}while(m===n);const d=rnd(1,3),a=d*m*m,b=d*n*n,G=d*m*n,A=Q(a+b,2);
+      const kind=pick(['A','G','D']),tgt={A:'산술평균',G:'기하평균',D:'(산술평균) − (기하평균)'}[kind];
+      const ans=kind==='A'?A:kind==='G'?Q(G):qsub(A,Q(G));
+      const miss=kind==='A'?[Q(a+b),Q(G)]:kind==='G'?[Q(a*b),A,Q(a*b,2)]:[qadd(A,Q(G)),Q(d*(m-n)**2)];
+      return mkQm(box(`<span>두 양수 ${a}, ${b}의</span><span>${tgt}</span>`),ans,'값을 구하세요',miss);}},
+    {crit:'곱이 일정 → 합의 최솟값, 합이 일정 → 곱의 최댓값 (등호는 두 수가 같을 때)',ex:'xy = 16일 때 x + y ≥ 8,  x + 9/x ≥ 6',gen(){
+      const t=rnd(0,2);
+      if(t===0){const m=rnd(2,9),k=m*m;
+        return mkQm(optQ(`${POS(X,YV)}이고 ${X}${YV} = ${k}`,`${X} + ${YV}`,'최솟값'),Q(2*m),'최솟값을 구하세요',[Q(m),Q(k),Q(2*k)]);}
+      if(t===1){const a=rnd(1,4),s=rnd(1,4),b=a*s*s;
+        return mkQm(optQ(POS(X),`${a===1?'':a}${X} + ${frRaw(b,X)}`,'최솟값'),Q(2*a*s),'최솟값을 구하세요',[Q(a*s),Q(a+b),Q(2*(a+b))]);}
+      const s=rnd(2,14);
+      return mkQm(optQ(`${POS(X,YV)}이고 ${X} + ${YV} = ${s}`,`${X}${YV}`,'최댓값'),Q(s*s,4),'최댓값을 구하세요',[Q(s*s,2),Q(s*s),Q(s,2)]);}},
+    {crit:'계수가 붙거나 식을 변형(전개 · 치환)한 뒤 적용',ex:'2x + 3y = 12일 때 xy ≤ 6,  x + 4/(x − 1) ≥ 5 (x > 1)',gen(){
+      const t=rnd(0,2);
+      if(t===0){let a,b;do{a=rnd(1,4);b=rnd(1,4)}while(a===1&&b===1);const s=rnd(2,12);
+        return mkQm(optQ(`${POS(X,YV)}이고 ${linN([[a,X],[b,YV]])} = ${s}`,`${X}${YV}`,'최댓값'),Q(s*s,4*a*b),'최댓값을 구하세요',[Q(s*s,4),Q(s*s,2*a*b),Q(s*s,a*b)]);}
+      if(t===1){const a=rnd(1,4),s=rnd(1,3),b=a*s*s;
+        return mkQm(optQ(POS(X,YV),`(${X} + ${frRaw(a,YV)})(${YV} + ${frRaw(b,X)})`,'최솟값'),Q(a+b+2*a*s),'최솟값을 구하세요',[Q(a+b),Q(2*a*s),Q(a+b+a*s)]);}
+      const m=rnd(1,5);
+      return mkQm(optQ(`${X} > 1`,`${X} + ${frRaw(m*m,`${X} − 1`)}`,'최솟값'),Q(2*m+1),'최솟값을 구하세요',[Q(2*m),Q(2*m-1),Q(m+1)]);}},
+  ]},
+  cs:{name:'코시–슈바르츠',group:'ineq',ask:'값을 구하세요',keys:['/','−'],hint:'정수 또는 분수로 입력 (예: 25/2)',levels:[
+    {crit:'제곱의 합이 일정 → 일차식 ax + by 의 최댓값 · 최솟값',ex:'x² + y² = 4일 때 −10 ≤ 3x + 4y ≤ 10',gen(){
+      const [p,q,c]=pick([[3,4,5],[4,3,5],[6,8,10],[5,12,13],[12,5,13],[8,15,17]]),a=p*pick([1,-1]),b=q*pick([1,-1]),m=rnd(1,4),mx=rnd(0,1)===1;
+      const ans=mx?c*m:-c*m;
+      return mkQm(optQ(`${X}² + ${YV}² = ${m*m}`,linN([[a,X],[b,YV]]),mx?'최댓값':'최솟값'),Q(ans),(mx?'최댓값':'최솟값')+'을 구하세요',
+        [Q(-ans),Q((mx?1:-1)*(p+q)*m),Q((mx?1:-1)*c*m*m)]);}},
+    {crit:'일차식이 일정 → 제곱의 합 x² + y² 의 최솟값',ex:'2x + y = 5일 때 x² + y² ≥ 5',gen(){
+      const a=nz(-4,4),b=nz(-4,4),s=nz(-10,10),r=a*a+b*b;
+      return mkQm(optQ(`${linN([[a,X],[b,YV]])} = ${num(s)}`,`${X}² + ${YV}²`,'최솟값'),Q(s*s,r),'최솟값을 구하세요',
+        [Q(s*s,(Math.abs(a)+Math.abs(b))**2),Q(Math.abs(s),r),Q(s*s,2*r)]);}},
+    {crit:'변수 3개, 또는 분수 꼴 a²/x + b²/y — 형태를 맞춰 적용',ex:'x² + y² + z² = 1일 때 x + 2y + 2z ≤ 3,  x + y = 3일 때 1/x + 4/y ≥ 3',gen(){
+      if(rnd(0,1)){const [p,q,r,n]=pick([[1,2,2,3],[2,1,2,3],[2,3,6,7],[1,4,8,9],[2,6,9,11],[4,4,7,9]]),m=rnd(1,3);
+        const a=p*pick([1,-1]),b=q*pick([1,-1]),c=r*pick([1,-1]);
+        return mkQm(optQ(`${X}² + ${YV}² + ${ZV}² = ${m*m}`,linN([[a,X],[b,YV],[c,ZV]]),'최댓값'),Q(n*m),'최댓값을 구하세요',
+          [Q((p+q+r)*m),Q(n),Q(n*m*m)]);}
+      const a=rnd(1,5),b=rnd(1,5),s=rnd(1,6);
+      return mkQm(optQ(`${POS(X,YV)}이고 ${X} + ${YV} = ${s}`,`${frRaw(a*a,X)} + ${frRaw(b*b,YV)}`,'최솟값'),Q((a+b)**2,s),'최솟값을 구하세요',
+        [Q(a*a+b*b,s),Q((a+b)**2,2*s),Q(a+b,s)]);}},
+  ]},
 };
 function makeSet(cat,lv,count){
   const out=[],seen=new Set();let tries=0;
@@ -901,7 +956,8 @@ const META={
   poly:{ic:'<i>x</i>',d:'동류항·분배법칙'},eq:{ic:'=',d:'이항해서 x 구하기'},
   abs:{ic:'|a|',d:'부호 떼기·중첩'},area:{ic:'▱',d:'그림 보고 넓이 구하기'},
   graph:{ic:'∿',d:'그래프 보고 식 · 식 보고 그래프'},
-  logic:{ic:'⇒',d:'참·거짓, 역·이·대우, 필요·충분'}
+  logic:{ic:'⇒',d:'참·거짓, 역·이·대우, 필요·충분'},
+  amgm:{ic:'≥',d:'최댓값·최솟값 구하기'},cs:{ic:'≤',d:'제곱의 합과 일차식'}
 };
 const sel={cat:'int',lv:0,count:10,mode:'input'};
 const MODES={input:['✎','주관식','답을 직접 입력해서 풀기','주관식'],choice:['④','객관식 4지선다','보기 4개 중 정답 고르기','객관식'],
@@ -914,7 +970,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let S=null;
 
 function renderHome(){
-  for(const [g,el] of [['arith','cats-arith'],['expr','cats-expr'],['geo','cats-geo'],['graph','cats-graph'],['logic','cats-logic']]){
+  for(const [g,el] of [['arith','cats-arith'],['expr','cats-expr'],['geo','cats-geo'],['graph','cats-graph'],['logic','cats-logic'],['ineq','cats-ineq']]){
     $(el).innerHTML=Object.entries(CATS).filter(([,c])=>c.group===g)
       .map(([k,c])=>`<button class="cat${sel.cat===k?' on':''}" data-cat="${k}"><div class="ic">${META[k].ic}</div><b>${c.name}</b><small>${META[k].d}</small></button>`).join('');
   }
